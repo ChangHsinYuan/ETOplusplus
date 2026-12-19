@@ -116,7 +116,7 @@ class Head(nn.Module):
         nn.init.zeros_(self.read[-1].weight)
         nn.init.zeros_(self.read[-1].bias)
 
-    def forward(self,m,f):
+    def forward(self,m,f,maps=False):
         x = self.encode(f)
         if self.parent:
             flat = x.flatten(1,2)
@@ -131,6 +131,8 @@ class Head(nn.Module):
         context = x.mean((1,2))[:,None].expand(-1,4,-1)
         z = self.read(torch.cat([moments,context],-1)).tanh()
         d = torch.eye(3)+F.pad(z*z.new_tensor([.12,.12,.56,.12,.12,.56,.05,.05]),(0,1)).view(-1,4,3,3)
+        if maps:
+            return m[:,None]@children@d
         return project(m[:,None]@children@d,local).flatten(1,2)[:,order.flatten().argsort()]
 
 
