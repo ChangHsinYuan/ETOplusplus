@@ -1,0 +1,17 @@
+{
+  "second_level_crops": 128268,
+  "mean_ms_per_pair": 535.972340205141,
+  "median_batch_ms": 2188.2328699575737,
+  "loop16": {
+    "gain_over_1px": 7544,
+    "harm_over_1px": 1446,
+    "entered_subpixel": 23899,
+    "lost_subpixel": 3231
+  },
+  "recurse8": {
+    "gain_over_1px": 20327,
+    "harm_over_1px": 8234,
+    "entered_subpixel": 30358,
+    "lost_subpixel": 5558
+  }
+}
