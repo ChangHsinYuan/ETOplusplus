@@ -1,8 +1,10 @@
 # ARHE 研究交接｜把上一轮对应区域变成下一对输入图像
 
+> [组会讲稿与最新结论](../experiments/arhe_recursive/MEETING.md) · P5/P6 已完成。同窗口数下缩小视野提高 3.51 点。下一步为 P7 跨尺度训练。以下保留本阶段记录。
+
 [图解：两轮输入、逐点案例、消融与训练曲线](../experiments/arhe_recursive/VISUAL.md)
 
-[2026-12-19 · 最新路线与重训证据](../experiments/arhe_recursive/AUDIT.md)
+[2026-12-19 · 重训证据与当时路线](../experiments/arhe_recursive/AUDIT.md)
 
 32→16 训练及 16→8 权重复用已复跑。两轮无 Fine 的 AUC@20 为 75.22。优先分离重新裁剪与额外计算的影响，再做跨尺度训练。下文保留原阶段记录。
 
