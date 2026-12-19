@@ -1,5 +1,7 @@
 # ETOplusplus
 
+> [当前路线 E0–E6](experiments/arhe_axes/README.md)：独立验证固定区域 Loop 和递归重裁，再做组合。下文是早期记录，原阶段编号与后续建议已被新路线取代。
+
 > [组会讲稿与最新结论](experiments/arhe_recursive/MEETING.md) · P5/P6 已完成。同窗口数下缩小视野提高 3.51 点。下一步为 P7 跨尺度训练。以下保留本阶段记录。
 
 [2026-12-19 · 重训证据与当时路线](experiments/arhe_recursive/AUDIT.md)
