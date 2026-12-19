@@ -1,0 +1,34 @@
+{
+  "sha256": "371cc492ffe0bb1d7f554591de2cb79428e4ab5d38cf13f6ca0c4a0b628b263b",
+  "replay_sha256": "371cc492ffe0bb1d7f554591de2cb79428e4ab5d38cf13f6ca0c4a0b628b263b",
+  "state_tensors": 14,
+  "changed_scalars": 21858,
+  "total_scalars": 21858,
+  "train_pairs": 128,
+  "roots": 16588,
+  "train_feature_check": 96,
+  "encoder_inputs": [
+    [
+      1,
+      4,
+      16,
+      54
+    ],
+    [
+      4,
+      4,
+      16,
+      54
+    ]
+  ],
+  "leaf_maps": [
+    4,
+    4,
+    3,
+    3
+  ],
+  "log_equal": true,
+  "tensors_equal": true,
+  "prediction_batches_equal": 60,
+  "csv_rows_equal": 960
+}
