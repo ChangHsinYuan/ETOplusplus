@@ -58,13 +58,15 @@ def sample(images,ids,side,mat):
     return torch.from_numpy(out).float()
 
 
-def features(images,ids,m,pad,source=None):
+def features(images,ids,m,pad,source=None,window=None):
     a = transforms(torch.stack([ids%20, ids//20%15],1)*32+16,16)
     if source is not None:
         a = source
     poly = project(m,corners)
     lo,hi = poly.amin(1),poly.amax(1)
     b = transforms((lo+hi)/2,(hi-lo).amax(1)*.75+pad)
+    if window is not None:
+        b = window
     # Sample the native square, then use the prior to look up local descriptors.
     src = sample(images,ids,0,a)
     dst = sample(images,ids,1,b)

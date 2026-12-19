@@ -1,0 +1,62 @@
+{
+  "outside_projected_quad": {
+    "count": 85638,
+    "within_candidate_centers": 0,
+    "hits": [
+      60,
+      66,
+      68
+    ],
+    "p3": [
+      3566,
+      3783,
+      3765
+    ]
+  },
+  "rescued_window": {
+    "count": 37921,
+    "within_candidate_centers": 0,
+    "hits": [
+      1,
+      2,
+      3
+    ],
+    "p3": [
+      1017,
+      1118,
+      1127
+    ]
+  },
+  "extra16": {
+    "count": 10771,
+    "within_candidate_centers": 0,
+    "hits": [
+      0,
+      0,
+      0
+    ],
+    "p3": [
+      0,
+      0,
+      0
+    ]
+  },
+  "always_inside": {
+    "count": 219972,
+    "within_candidate_centers": 177338,
+    "hits": [
+      120355,
+      121779,
+      121440
+    ],
+    "p3": [
+      182350,
+      182550,
+      182509
+    ]
+  },
+  "source_changes": {
+    "better": 9713,
+    "worse": 8953
+  }
+}
