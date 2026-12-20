@@ -15,12 +15,12 @@ fig,(a,b)=plt.subplots(1,2,figsize=(13,5.8))
 fig.subplots_adjust(left=.17,bottom=.19,right=.96,top=.78,wspace=.28)
 fig.text(.06,.92,'同协议 ETO 对照与自适应路由',fontproperties=bold,fontsize=22,color=ink)
 fig.text(.06,.85,'240 对开发图像 · 共享自训粗权重 · AUC@20 · 右图在同一候选集合内选择',fontproperties=font,fontsize=12,color=ink)
-keys=['DirectFine','211','222','211Fine','222Fine','learned8Fine','learned22Fine']
+keys=['DirectCoarse','211','222','DirectFine','211Fine','222Fine','learned8Fine','learned22Fine']
 keys=[k for k in keys if k in fine['metrics']]
-labels=['自训 ETO + Fine','211','222','211 + Fine','222 + Fine','8 窗路由 + Fine','22 窗路由 + Fine'][:len(keys)]
+labels=['自训 ETO，无 Fine','211，无 Fine','222，无 Fine','自训 ETO + Fine','211 + Fine','222 + Fine','8 窗路由 + Fine','22 窗路由 + Fine'][:len(keys)]
 for i,k in enumerate(keys):
     m=fine['metrics'][k]
-    c=teal if 'Fine' in k and k!='DirectFine' else blue if k!='DirectFine' else ink
+    c=teal if 'Fine' in k and k!='DirectFine' else blue if k not in ('DirectFine','DirectCoarse') else ink
     y=len(keys)-1-i
     vals=m['by_seed']
     if isinstance(vals,list):

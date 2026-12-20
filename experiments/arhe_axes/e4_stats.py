@@ -59,11 +59,15 @@ def fine():
             gaps[f'learned{budget}Fine-vs-211Fine']=compare(stack,fixed)
     # Compare the exact no-Fine outputs from the same checkpoint.
     raw=[read(sorted(ROOT.parent.glob(f'e3/s{seed}_*.csv'))) for seed in (31,32,33)]
+    coarse=read(sorted(ROOT.parent.glob('basic_*.csv')),{'raw'})['raw']
+    result['DirectCoarse']=summarise(coarse)
+    coarse_gaps={}
     for key in ('211','222'):
         stack=np.stack([v[key] for v in raw])
+        coarse_gaps[key]=compare(stack,coarse)
         result[key]=summarise(stack)
         gaps[key]=compare(stack,z['DirectFine'])
-    (ROOT/'fine.json').write_text(json.dumps(dict(metrics=result,paired_vs_direct=gaps),indent=2))
+    (ROOT/'fine.json').write_text(json.dumps(dict(metrics=result,paired_vs_direct=gaps,paired_vs_coarse=coarse_gaps),indent=2))
     print(result,gaps)
 
 def routing():
