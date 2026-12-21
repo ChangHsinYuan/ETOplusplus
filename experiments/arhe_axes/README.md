@@ -48,3 +48,5 @@
 单对时延、配对精度、代码和复现命令见 [GPU_LATENCY.md](GPU_LATENCY.md)。
 
 标准 MegaDepth-1500 与同预算路由消融见 [STANDARD.md](STANDARD.md)。
+
+低预算与路由收益监督实验见 [OPTIMIZATION.md](OPTIMIZATION.md)。
