@@ -1,5 +1,7 @@
 # ARHE 实验主线｜计算深度与空间粒度
 
+[ETO 基线速度和 ARHE 的同口径计时](LATENCY.md)
+
 [冻结权重对照、实际跳窗测速和末层定位实验](TRAINING_FREE.md)
 
 [MLP 重训总览、时点与阶段图](RETRAIN.md)
