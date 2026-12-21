@@ -38,7 +38,8 @@ def job(j):
     out['old']=old['211']
     with (outdir/f'val{j}.tmp').open('w') as fcsv:score(csv.writer(fcsv),j,metadata,ids,g,out)
     (outdir/f'val{j}.tmp').replace(outdir/f'val{j}.csv')
-    torch.save((ids,{'control':out['control8'],'mixed':out['mixed8']},g),outdir/f'val{j}.pt')
+    torch.save((ids,{'fixed':out['fixed8'],'online':out['online8']},g),outdir/f'val{j}.pt')
     print(j,flush=True)
 if __name__=='__main__':
     with mp.get_context('fork').Pool(24) as p:list(p.imap_unordered(job,range(60)))
+
