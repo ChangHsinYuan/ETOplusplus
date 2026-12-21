@@ -1,0 +1,41 @@
+/ssd/zxy/miniforge3/envs/eto-py310/lib/python3.10/site-packages/torch/functional.py:534: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3595.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+{"batch": 0, "method": "direct", "sec": 0.6168198101222515, "roots": 0, "windows": 0, "peak_mib": 507.6806640625}
+{"batch": 0, "method": "211", "device": "cuda:0", "sec": 2.4003988939803094, "roots": 147, "windows": 3234, "peak_mib": 509.23388671875}
+{"batch": 0, "method": "route", "device": "cuda:0", "sec": 0.8494520259555429, "roots": 147, "windows": 1176, "peak_mib": 509.23388671875}
+{"batch": 1, "method": "direct", "sec": 0.03513702005147934, "roots": 0, "windows": 0, "peak_mib": 508.85986328125}
+{"batch": 1, "method": "211", "device": "cuda:0", "sec": 1.6842939720954746, "roots": 107, "windows": 2354, "peak_mib": 508.703125}
+{"batch": 1, "method": "route", "device": "cuda:0", "sec": 0.6554771659430116, "roots": 107, "windows": 856, "peak_mib": 508.703125}
+{"batch": 2, "method": "direct", "sec": 0.04371866281144321, "roots": 0, "windows": 0, "peak_mib": 509.07421875}
+{"batch": 2, "method": "211", "device": "cuda:0", "sec": 1.5710564069449902, "roots": 101, "windows": 2222, "peak_mib": 509.05224609375}
+{"batch": 2, "method": "route", "device": "cuda:0", "sec": 0.6079511328134686, "roots": 101, "windows": 808, "peak_mib": 509.05224609375}
+{"batch": 3, "method": "direct", "sec": 0.04392681107856333, "roots": 0, "windows": 0, "peak_mib": 508.68798828125}
+{"batch": 3, "method": "211", "device": "cuda:0", "sec": 3.177799548022449, "roots": 221, "windows": 4862, "peak_mib": 509.158203125}
+{"batch": 3, "method": "route", "device": "cuda:0", "sec": 1.1495133209973574, "roots": 221, "windows": 1768, "peak_mib": 509.158203125}
+{"batch": 4, "method": "direct", "sec": 0.0376899940893054, "roots": 0, "windows": 0, "peak_mib": 509.5185546875}
+{"batch": 4, "method": "211", "device": "cuda:0", "sec": 0.54802037589252, "roots": 37, "windows": 814, "peak_mib": 508.79736328125}
+{"batch": 4, "method": "route", "device": "cuda:0", "sec": 0.2281767961103469, "roots": 37, "windows": 296, "peak_mib": 508.79736328125}
+{"batch": 5, "method": "direct", "sec": 0.03406781586818397, "roots": 0, "windows": 0, "peak_mib": 508.43115234375}
+{"batch": 5, "method": "211", "device": "cuda:0", "sec": 1.8546298330184072, "roots": 120, "windows": 2640, "peak_mib": 508.75341796875}
+{"batch": 5, "method": "route", "device": "cuda:0", "sec": 0.7171177330892533, "roots": 120, "windows": 958, "peak_mib": 508.75341796875}
+{"batch": 6, "method": "direct", "sec": 0.03645367897115648, "roots": 0, "windows": 0, "peak_mib": 509.12451171875}
+{"batch": 6, "method": "211", "device": "cuda:0", "sec": 1.8534793970175087, "roots": 120, "windows": 2640, "peak_mib": 509.12451171875}
+{"batch": 6, "method": "route", "device": "cuda:0", "sec": 0.6957617599982768, "roots": 120, "windows": 960, "peak_mib": 509.12451171875}
+{"batch": 7, "method": "direct", "sec": 0.034422474913299084, "roots": 0, "windows": 0, "peak_mib": 508.75537109375}
+{"batch": 7, "method": "211", "device": "cuda:0", "sec": 2.399253366049379, "roots": 157, "windows": 3454, "peak_mib": 508.9033203125}
+{"batch": 7, "method": "route", "device": "cuda:0", "sec": 0.869884128915146, "roots": 157, "windows": 1250, "peak_mib": 508.9033203125}
+{"batch": 8, "method": "direct", "sec": 0.03839386999607086, "roots": 0, "windows": 0, "peak_mib": 509.2783203125}
+{"batch": 8, "method": "211", "device": "cuda:0", "sec": 3.537431255914271, "roots": 221, "windows": 4862, "peak_mib": 509.529296875}
+{"batch": 8, "method": "route", "device": "cuda:0", "sec": 1.3311497119721025, "roots": 221, "windows": 1768, "peak_mib": 509.529296875}
+{"batch": 9, "method": "direct", "sec": 0.03595645911991596, "roots": 0, "windows": 0, "peak_mib": 509.1533203125}
+{"batch": 9, "method": "211", "device": "cuda:0", "sec": 2.0358768578153104, "roots": 130, "windows": 2860, "peak_mib": 508.79638671875}
+{"batch": 9, "method": "route", "device": "cuda:0", "sec": 0.775222480064258, "roots": 130, "windows": 1040, "peak_mib": 508.79638671875}
+{"batch": 10, "method": "direct", "sec": 0.035062940092757344, "roots": 0, "windows": 0, "peak_mib": 509.17041015625}
+{"batch": 10, "method": "211", "device": "cuda:0", "sec": 2.627629638882354, "roots": 180, "windows": 3960, "peak_mib": 509.3642578125}
+{"batch": 10, "method": "route", "device": "cuda:0", "sec": 0.9583216779865324, "roots": 180, "windows": 1440, "peak_mib": 509.3642578125}
+{"batch": 11, "method": "direct", "sec": 0.03454173309728503, "roots": 0, "windows": 0, "peak_mib": 508.9931640625}
+{"batch": 11, "method": "211", "device": "cuda:0", "sec": 2.876507238019258, "roots": 179, "windows": 3938, "peak_mib": 508.990234375}
+{"batch": 11, "method": "route", "device": "cuda:0", "sec": 1.0660090879537165, "roots": 179, "windows": 1432, "peak_mib": 508.990234375}
+{"batch": 12, "method": "direct", "sec": 0.03611841914243996, "roots": 0, "windows": 0, "peak_mib": 509.3603515625}
+{"batch": 12, "method": "211", "device": "cuda:0", "sec": 2.7353294470813125, "roots": 174, "windows": 3828, "peak_mib": 509.34130859375}
+{"batch": 12, "method": "route", "device": "cuda:0", "sec": 1.0493782539851964, "roots": 174, "windows": 1392, "peak_mib": 509.34130859375}
