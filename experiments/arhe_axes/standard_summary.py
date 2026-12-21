@@ -49,7 +49,7 @@ def summarize(table, expected, partial=False):
             windows_per_root=sum(int(r['windows']) for r in values) / roots if roots else 0,
             failed=int(np.isinf(error).sum()),
         )
-    baseline = 'direct' if 'direct' in rows else 'route8'
+    baseline = 'direct' if 'direct' in rows else expected[0]
     errors = {method: np.array([float(r['error']) for r in values]) for method, values in rows.items()}
     rng = np.random.default_rng(411)
     indices = rng.integers(len(ids), size=(2000, len(ids)))

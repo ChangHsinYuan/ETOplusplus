@@ -2,6 +2,8 @@
 import argparse
 import csv
 import hashlib
+import sys
+import time
 import zlib
 from pathlib import Path
 
@@ -104,6 +106,17 @@ def evaluate(args):
     norm_mean = torch.tensor([.485, .456, .406], device='cuda')[None, :, None, None]
     norm_std = torch.tensor([.229, .224, .225], device='cuda')[None, :, None, None]
     methods = args.methods.split(',')
+    loftr = None
+    if 'loftr' in methods:
+        sys.path.insert(0, str(args.loftr / 'src'))
+        sys.path.append(str(args.loftr_dependencies))
+        from loftr import LoFTR, default_cfg
+
+        loftr = LoFTR(config=default_cfg)
+        checkpoint = torch.load(args.loftr / 'weights/outdoor_ds.ckpt',
+                                map_location='cpu', weights_only=False)
+        loftr.load_state_dict(checkpoint['state_dict'])
+        loftr.cuda().eval()
     output = args.output / f'{args.stage}-{args.rank:02}.csv'
     with output.open('w', newline='') as stream:
         writer = csv.writer(stream)
@@ -113,6 +126,11 @@ def evaluate(args):
             rgb, gray, K, T = zip(*(load_view(view) for view in views))
             im = (torch.stack(rgb).cuda().float() / 255 - norm_mean) / norm_std
             packed = geom.pack([gray])
+            if loftr is not None:
+                gray_resized = [cv2.cvtColor(x.permute(1, 2, 0).contiguous().numpy(), cv2.COLOR_RGB2GRAY)
+                                for x in rgb]
+                loftr_inputs = {f'image{j}': torch.from_numpy(image).cuda()[None, None].float() / 255
+                                for j, image in enumerate(gray_resized)}
             for k in range(len(methods)):
                 method = methods[(k+i) % len(methods)]
                 state = {}
@@ -156,17 +174,21 @@ def evaluate(args):
                             z[idx//300, idx%300//20*16+row*4+2, idx%20*16+col*4+2, 4, :2] = state['coords'][:, row*4+col]
                     return z, grid
                 torch.cuda.synchronize()
-                import time
                 tick = time.perf_counter()
-                if method == 'direct':
+                if method == 'loftr':
+                    loftr(loftr_inputs)
+                elif method == 'direct':
                     out = model(im, True)[0][-1]
                 else:
                     with model.gnn.register_forward_hook(hook), patch.object(layer, 'project_function', project_override):
                         out = model(im, True)[0][-1]
                 torch.cuda.synchronize()
                 elapsed = time.perf_counter() - tick
-                mask = out['if_matching2']
-                x, y = (out[name][mask].cpu().numpy() for name in ('mkpts0_f', 'mkpts1_f'))
+                if method == 'loftr':
+                    x, y = (loftr_inputs[name].cpu().numpy() + .5 for name in ('mkpts0_f', 'mkpts1_f'))
+                else:
+                    mask = out['if_matching2']
+                    x, y = (out[name][mask].cpu().numpy() for name in ('mkpts0_f', 'mkpts1_f'))
                 cv2.setRNGSeed(zlib.crc32(key.encode()) & 0x7fffffff)
                 try:
                     er, et, *_ = t.compute_pose_error(x, y, K[0].copy(), K[1].copy(), T[0], T[1], threshold=.25)
@@ -191,4 +213,7 @@ if __name__ == '__main__':
     p.add_argument('--rank', type=int, default=0)
     p.add_argument('--shards', type=int, default=1)
     p.add_argument('--limit', type=int, default=1500)
+    p.add_argument('--loftr', type=Path, default=Path('/zhdd/dataset/zxy/loftr_project/loftr_official'))
+    p.add_argument('--loftr-dependencies', type=Path,
+                   default=Path('/ssd/zxy/miniforge3/envs/loftr/lib/python3.8/site-packages'))
     evaluate(p.parse_args())
